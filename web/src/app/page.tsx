@@ -1,5 +1,6 @@
 import type { Message } from "@/types";
 const Curret_User_Id = "agent-1";
+import MessageBubble from "@/components/MessageBubble";
 const message: Message[] = [
   {
     id: "1",
@@ -14,16 +15,7 @@ const message: Message[] = [
     createdAt: new Date("2023-06-01T10:02:00Z"),
   },
 ];
-function formatTime(date: Date) {
-  console.log( date.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }),'test')
-  return date.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
-  // const hours = date.getHours();
-  // const minutes = date.getMinutes();
-  // const ampm = hours >= 12 ? "PM" : "AM";
-  // const formattedHours = hours % 12 || 12;
-  // const formattedMinutes = minutes < 10 ? `0${minutes}` : minutes;
-  // return `${formattedHours}:${formattedMinutes} ${ampm}`;
-}
+
 export default function Home() {
   return (
     <main className="flex h-screen items-center justify-center p-0 sm:p-6">
@@ -58,39 +50,13 @@ export default function Home() {
             <div className="h-px flex-1 bg-stone-200" />
           </div>
 
-          {message.map((msg)=>{
-            const isOwn = msg.senderId === Curret_User_Id;
-            if(isOwn){
-              return (
-                <div key={msg.id} className="flex justify-end">
-                  <div className="flex max-w-[80%] flex-col items-end gap-1">
-                    <div className="rounded-2xl rounded-br-none bg-indigo-600 px-4 py-3 text-sm text-white">
-                      {msg.text}
-                    </div>
-                    <span className="text-[10px] text-stone-400">
-                      {formatTime(msg.createdAt)}
-                    </span>
-                  </div>
-                </div>
-              );
-            }else{
-              return (
-                <div key={msg.id} className="flex gap-3">
-                  <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber-300 to-rose-400 text-[10px] font-semibold text-white">
-                    PS
-                  </div>
-                  <div className="flex max-w-[80%] flex-col gap-1">
-                    <div className="rounded-2xl rounded-bl-none border border-stone-200 bg-white px-4 py-3 text-sm text-stone-900">
-                      {msg.text}
-                    </div>
-                    <span className="text-[10px] text-stone-400">
-                      {formatTime(msg.createdAt)}
-                    </span>
-                  </div>
-                </div>
-              );
-            }
-          })}
+         {message.map((message) => (
+            <MessageBubble
+              key={message.id}
+              message={message}
+              isOwn={message.senderId === Curret_User_Id}
+            />
+          ))}
 
           {/* Typing indicator */}
           <div className="flex items-end gap-2">
