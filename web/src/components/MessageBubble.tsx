@@ -3,10 +3,14 @@ interface MessageBubbleProps {
   message: Message;
   isOwn: boolean;
 }
-function formatTime(date: Date) {
-  console.log( date.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }),'test')
-  return date.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
-  // const hours = date.getHours();
+
+function formatTime(date: Date): string {
+  return date.toLocaleTimeString("en-IN", {
+    hour: "numeric",
+    minute: "2-digit",
+    timeZone: "Asia/Kolkata",
+  });
+   // const hours = date.getHours();
   // const minutes = date.getMinutes();
   // const ampm = hours >= 12 ? "PM" : "AM";
   // const formattedHours = hours % 12 || 12;
@@ -16,7 +20,7 @@ function formatTime(date: Date) {
 export default function MessageBubble({ message, isOwn }: MessageBubbleProps) {
             if(isOwn){
               return (
-                <div key={message.id} className="flex justify-end">
+                <div className="flex justify-end">
                   <div className="flex max-w-[80%] flex-col items-end gap-1">
                     <div className="rounded-2xl rounded-br-none bg-indigo-600 px-4 py-3 text-sm text-white">
                       {message.text}

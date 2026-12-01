@@ -1,7 +1,10 @@
+"use client";
 import type { Message } from "@/types";
-const Curret_User_Id = "agent-1";
+const CURRENT_USER_ID = "agent-1";
 import MessageBubble from "@/components/MessageBubble";
-const message: Message[] = [
+import { useState, useRef, useEffect } from "react";
+import MessageInput from "@/components/MessageInput";
+const initialMessages: Message[] = [
   {
     id: "1",
     senderId: "customer-1",
@@ -10,13 +13,27 @@ const message: Message[] = [
   },
   {
     id: "2",
-    senderId: Curret_User_Id,
-    text: "Sorry about that! Could you share the transaction ID? I&apos;ll check it right away.",
+    senderId: CURRENT_USER_ID,
+    text: "Sorry about that! Could you share the transaction ID? I'll check it right away.",
     createdAt: new Date("2023-06-01T10:02:00Z"),
   },
 ];
 
 export default function Home() {
+  const [messages,setMessages]=useState<Message[]>(initialMessages)
+  const bottomRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior:"auto" });
+  }, [messages]);
+  const handleSend = (text: string) => {
+    const newMessage: Message = {
+      id: crypto.randomUUID(),
+      senderId: CURRENT_USER_ID,
+      text,
+      createdAt: new Date(),
+    };
+    setMessages([...messages, newMessage]);
+  };
   return (
     <main className="flex h-screen items-center justify-center p-0 sm:p-6">
       <div className="flex h-full w-full max-w-2xl flex-col overflow-hidden bg-white shadow-xl shadow-stone-300/50 sm:rounded-3xl sm:border sm:border-stone-200">
@@ -50,11 +67,11 @@ export default function Home() {
             <div className="h-px flex-1 bg-stone-200" />
           </div>
 
-         {message.map((message) => (
+         {messages.map((message) => (
             <MessageBubble
               key={message.id}
               message={message}
-              isOwn={message.senderId === Curret_User_Id}
+              isOwn={message.senderId === CURRENT_USER_ID}
             />
           ))}
 
@@ -69,27 +86,11 @@ export default function Home() {
               <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-stone-400 [animation-delay:300ms]" />
             </div>
           </div>
-        </section>
+                  <div ref={bottomRef} />
 
+        </section>
         {/* Input */}
-        <form className="border-t border-stone-100 bg-white p-4">
-          <div className="flex items-center gap-2 rounded-full border border-stone-200 bg-stone-50 py-1.5 pl-5 pr-1.5 focus-within:border-indigo-300 focus-within:ring-4 focus-within:ring-indigo-100">
-            <input
-              type="text"
-              placeholder="Type a message…"
-              className="flex-1 bg-transparent text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none"
-            />
-            <button
-              type="submit"
-              aria-label="Send message"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-indigo-600 text-white transition hover:bg-indigo-700 active:scale-95"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
-                <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-          </div>
-        </form>
+        <MessageInput onSend={handleSend} />
       </div>
     </main>
   );
